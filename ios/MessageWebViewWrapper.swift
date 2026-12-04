@@ -67,7 +67,7 @@ public final class MessageWebViewWrapper: UIView, RNAirshipMessageWebViewBridge 
                 self.delegate?.onLoadFinished(messageID: messageID)
             case .error(let error):
                 switch error {
-                case .messageGone:
+                case .messageGone, .unsupportedOnDevice:
                     self.delegate?.onMessageGone(messageID: messageID)
                 case .failedToFetchMessage:
                     self.delegate?.onMessageLoadFailed(messageID: messageID)
