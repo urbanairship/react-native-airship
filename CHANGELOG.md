@@ -1,5 +1,14 @@
 # React Native Module 26.0.0 Changelog
 
+## Version 26.12.2 - December 7, 2026
+
+Patch release that updates the iOS SDK to 20.12.2 and the Android SDK to 20.12.1.
+
+### Changes
+- Updated iOS SDK to [20.12.2](https://github.com/urbanairship/ios-library/releases/tag/20.12.2), fixing app restore detection so a device restored from a backup no longer keeps the previous device's channel, which could leave pushes going to the old device
+- Updated Android SDK to [20.12.1](https://github.com/urbanairship/android-library/releases/tag/20.12.1), fixing `getSubscriptionLists()` returning a stale, previously-cached result for contact and channel subscription lists when read shortly after a prior screen/subscriber had stopped observing
+
+
 ## Version 26.12.0 - September 1, 2026
 
 Minor release that adds `Airship.getLaunchDeepLink` for retrieving the deep link that launched the app from a cold start.
