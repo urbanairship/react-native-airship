@@ -11,7 +11,7 @@ Minor release that updates the iOS SDK to 20.12.2 and moves the iOS dependencies
 
 ### Changes
 - Updated iOS SDK to [20.12.2](https://github.com/urbanairship/ios-library/releases/tag/20.12.2), fixing app restore detection so a device restored from a backup no longer keeps the previous device's channel, which could leave pushes going to the old device
-- Updated `AirshipFrameworkProxy` to 15.16.2 on iOS
+- Updated `AirshipFrameworkProxy` to 15.16.3 on iOS
 - iOS dependencies are now resolved with Swift Package Manager through `spm_dependency` instead of CocoaPods
 - Updated Android SDK to [20.12.1](https://github.com/urbanairship/android-library/releases/tag/20.12.1), fixing `getSubscriptionLists()` returning a stale, previously-cached result for contact and channel subscription lists when read shortly after a prior screen/subscriber had stopped observing
 
