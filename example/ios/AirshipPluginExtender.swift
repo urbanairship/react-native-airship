@@ -1,5 +1,5 @@
 import Foundation
-import AirshipKit
+import AirshipCore
 import AirshipFrameworkProxy
 import ActivityKit
 

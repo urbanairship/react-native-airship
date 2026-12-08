@@ -20,5 +20,29 @@ Pod::Spec.new do |s|
 
   install_modules_dependencies(s)
   
-  s.dependency "AirshipFrameworkProxy", "15.16.3"
+  # AirshipFrameworkProxy and the Airship iOS SDK are no longer published to
+  # CocoaPods trunk (read-only), so pull them in through React Native's
+  # CocoaPods+SPM bridge (React Native 0.75+) instead of `s.dependency`.
+  spm_dependency(
+    s,
+    url: "https://github.com/urbanairship/airship-mobile-framework-proxy.git",
+    requirement: { kind: "exactVersion", version: "15.16.2" },
+    products: ["AirshipFrameworkProxy"]
+  )
+
+  # Our sources import the Airship modules directly, so this needs its own
+  # edge to ios-library. PreferenceCenter/FeatureFlags are unused here but
+  # included so native extension code can import them too.
+  spm_dependency(
+    s,
+    url: "https://github.com/urbanairship/ios-library.git",
+    requirement: { kind: "exactVersion", version: "20.12.2" },
+    products: [
+      "AirshipCore",
+      "AirshipAutomation",
+      "AirshipMessageCenter",
+      "AirshipPreferenceCenter",
+      "AirshipFeatureFlags"
+    ]
+  )
 end

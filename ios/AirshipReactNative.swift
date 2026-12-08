@@ -1,7 +1,7 @@
 /* Copyright Airship and Contributors */
 
 import Foundation
-import AirshipKit
+import AirshipCore
 import AirshipFrameworkProxy
 import React
 
@@ -36,7 +36,7 @@ public final class AirshipReactNative: NSObject, Sendable {
         AirshipProxy.shared
     }
 
-    public static let version: String = "26.12.2"
+    public static let version: String = "26.13.0"
 
     private let eventNotifier = EventNotifier()
 
