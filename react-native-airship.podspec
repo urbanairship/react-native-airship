@@ -26,7 +26,7 @@ Pod::Spec.new do |s|
   spm_dependency(
     s,
     url: "https://github.com/urbanairship/airship-mobile-framework-proxy.git",
-    requirement: { kind: "exactVersion", version: "15.16.3" },
+    requirement: { kind: "exactVersion", version: "15.16.4" },
     products: ["AirshipFrameworkProxy"]
   )
 
