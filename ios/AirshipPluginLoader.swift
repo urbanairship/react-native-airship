@@ -1,7 +1,7 @@
 /* Copyright Airship and Contributors */
 
 import AirshipFrameworkProxy
-import AirshipKit
+import AirshipCore
 
 @objc(AirshipPluginLoader)
 @MainActor

@@ -1,7 +1,7 @@
 /* Copyright Airship and Contributors */
 
 import Foundation
-import AirshipKit
+import AirshipCore
 import AirshipFrameworkProxy
 import React
 
@@ -36,7 +36,7 @@ public final class AirshipReactNative: NSObject, Sendable {
         AirshipProxy.shared
     }
 
-    public static let version: String = "26.11.0"
+    public static let version: String = "26.13.0"
 
     private let eventNotifier = EventNotifier()
 
@@ -191,6 +191,12 @@ public extension AirshipReactNative {
     @objc
     func isFlying() -> Bool {
         return Airship.isFlying
+    }
+
+    @objc
+    @MainActor
+    func getLaunchDeepLink() async -> String? {
+        return await AirshipProxy.shared.getLaunchDeepLink()
     }
 
 }

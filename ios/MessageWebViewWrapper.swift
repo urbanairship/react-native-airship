@@ -1,7 +1,8 @@
 /* Copyright Airship and Contributors */
 
 import Foundation
-import AirshipKit
+import AirshipCore
+import AirshipMessageCenter
 import SwiftUI
 
 @objc(RNAirshipMessageWebViewWrapperDelegate)
