@@ -1,8 +1,8 @@
 # React Native Module 26.0.0 Changelog
 
-## Version 26.13.0 - December 8, 2026
+## Version 26.13.0 - December 9, 2026
 
-Minor release that updates the iOS SDK to 20.12.2, fixes `Airship.getLaunchDeepLink()` on iOS cold starts from a notification tap, and moves the iOS dependencies to Swift Package Manager, since CocoaPods trunk is now read-only and the Airship pods can no longer be published.
+Minor release that updates the iOS SDK to 20.12.2 and the Android SDK to 20.12.3, fixes `Airship.getLaunchDeepLink()` on iOS cold starts from a notification tap, and moves the iOS dependencies to Swift Package Manager, since CocoaPods trunk is now read-only and the Airship pods can no longer be published.
 
 ### **Required iOS change: use dynamic frameworks**
 **Add `use_frameworks! :linkage => :dynamic` to your `ios/Podfile` (after `prepare_react_native_project!`), then run `pod install`.** The Airship SDK and `AirshipFrameworkProxy` are now pulled in through React Native's CocoaPods+SPM bridge (`spm_dependency`) instead of published pods. Without dynamic linkage, `pod install` or the build will fail, and static linking can produce duplicate-symbol errors at link time. This also requires React Native 0.75 or newer.
@@ -11,9 +11,13 @@ Minor release that updates the iOS SDK to 20.12.2, fixes `Airship.getLaunchDeepL
 
 ### Changes
 - Updated iOS SDK to [20.12.2](https://github.com/urbanairship/ios-library/releases/tag/20.12.2), fixing app restore detection so a device restored from a backup no longer keeps the previous device's channel, which could leave pushes going to the old device
-- Updated `AirshipFrameworkProxy` to 15.16.4 on iOS, fixing `Airship.getLaunchDeepLink()` returning `null` when the app is cold-started by tapping a notification
+- Updated `AirshipFrameworkProxy` to 15.16.4, fixing `Airship.getLaunchDeepLink()` returning `null` when the app is cold-started by tapping a notification
 - iOS dependencies are now resolved with Swift Package Manager through `spm_dependency` instead of CocoaPods
-- Updated Android SDK to [20.12.1](https://github.com/urbanairship/android-library/releases/tag/20.12.1), fixing `getSubscriptionLists()` returning a stale, previously-cached result for contact and channel subscription lists when read shortly after a prior screen/subscriber had stopped observing
+- Updated Android SDK to [20.12.3](https://github.com/urbanairship/android-library/releases/tag/20.12.3), which includes:
+  - Fixed `getSubscriptionLists()` returning a stale, previously-cached result for contact and channel subscription lists when read shortly after a prior screen/subscriber had stopped observing
+  - Fixed a device staying on an anonymous contact after its contact was deleted, instead of identifying again with its named user
+  - Fixed Scene pager and legacy banner animation issues
+  - Fixed crashes when opening a Message Center message on devices where WebView throws while starting Safe Browsing, and when Firebase Performance Monitoring throws while Airship closes a network connection
 
 
 ## Version 26.12.0 - September 1, 2026
