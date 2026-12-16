@@ -689,7 +689,7 @@ public extension AirshipReactNative {
         let flag: FeatureFlagProxy = try AirshipJSON.wrap(flag).decode()
         try await AirshipProxy.shared.featureFlagManager.resultCache.cache(
             flag: flag,
-            ttl: TimeInterval(ttl.uint64Value/1000)
+            ttl: ttl.doubleValue / 1000.0
         )
     }
 
